@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b10">
+<meta name="description" content="Быстрое сравнение характеристик и производительности процессоров">
+<title>CPU Compare</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0b10;--surface:#13131c;--surface2:#1a1a26;--surface3:#202031;
+  --border:#29293a;--text:#ededf5;--muted:#9292a6;--muted2:#68687d;
+  --green:#34d399;--greenbg:rgba(52,211,153,.12);
+  --accent:#818cf8;--accent2:#a5b4fc;--accentbg:rgba(129,140,248,.14);
+  --red:#fb7185;--radius:15px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.45}
+body{min-height:100dvh;display:flex;flex-direction:column}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app-header{position:sticky;top:0;z-index:30;padding:calc(env(safe-area-inset-top) + 10px) 14px 11px;background:rgba(11,11,16,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.topline{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--accentbg);color:var(--accent2);display:grid;place-items:center;font-size:18px;font-weight:800}
+.brand-name{font-size:16px;font-weight:750;letter-spacing:-.3px}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.data-status{font-size:10px;color:var(--green);background:var(--greenbg);border:1px solid rgba(52,211,153,.2);padding:5px 8px;border-radius:20px;white-space:nowrap}
+.search-wrap{position:relative}
+.search{width:100%;height:46px;padding:0 42px 0 42px;border-radius:13px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:15px;outline:none;appearance:none}
+.search:focus{border-color:rgba(129,140,248,.75);box-shadow:0 0 0 3px rgba(129,140,248,.1)}
+.search::placeholder{color:var(--muted2)}
+.search-icon{position:absolute;left:14px;top:13px;color:var(--muted);font-size:17px;pointer-events:none}
+.clear-search{position:absolute;right:8px;top:7px;width:32px;height:32px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:19px}
+.filters{display:flex;gap:7px;overflow:auto;scrollbar-width:none;margin-top:10px;padding-bottom:1px}
+.filters::-webkit-scrollbar{display:none}
+.filter{flex:0 0 auto;border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:7px 12px;border-radius:9px;font-size:12px;font-weight:600;white-space:nowrap}
+.filter.active{background:var(--accentbg);border-color:rgba(129,140,248,.4);color:var(--accent2)}
+main{width:100%;max-width:1000px;margin:0 auto;flex:1;padding:14px 14px calc(112px + env(safe-area-inset-bottom));}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 1px 12px}
+.result-count{font-size:12px;color:var(--muted)}
+.sort-select{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:7px 9px;font-size:12px;max-width:160px;outline:none}
+.result-list{display:grid;gap:8px}
+.cpu-card{display:flex;align-items:center;gap:11px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;min-width:0;transition:border-color .15s,background .15s}
+.cpu-card.selected{border-color:rgba(129,140,248,.7);background:linear-gradient(110deg,rgba(129,140,248,.13),var(--surface) 75%)}
+.check{width:23px;height:23px;flex:0 0 23px;border:1.5px solid #414155;border-radius:8px;display:grid;place-items:center;color:transparent;font-size:14px;font-weight:800}
+.selected .check{background:var(--accent);border-color:var(--accent);color:#fff}
+.cpu-info{min-width:0;flex:1}
+.cpu-name{font-size:13px;font-weight:650;line-height:1.35;overflow-wrap:anywhere;margin-bottom:5px}
+.cpu-tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:10px;color:var(--muted);background:var(--surface2);padding:3px 6px;border-radius:6px}
+.tag.score{color:var(--green);background:var(--greenbg);font-weight:700}
+.tag.category{color:var(--accent2);background:var(--accentbg)}
+.card-chevron{color:var(--muted2);font-size:18px;padding-left:2px}
+.load-more{width:100%;margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--muted);font-weight:600}
+.empty{padding:48px 18px;text-align:center;color:var(--muted)}
+.empty-icon{font-size:32px;margin-bottom:12px}
+.empty h2{font-size:16px;color:var(--text);margin-bottom:7px}
+.empty p{font-size:12px;line-height:1.6}
+.sticky-bar{position:fixed;z-index:40;left:0;right:0;bottom:0;padding:11px 14px calc(11px + env(safe-area-inset-bottom));background:rgba(11,11,16,.93);border-top:1px solid var(--border);backdrop-filter:blur(18px);transform:translateY(110%);transition:transform .22s}
+.sticky-bar.visible{transform:translateY(0)}
+.compare-action{width:100%;min-height:48px;border:0;border-radius:13px;background:var(--accent);color:#fff;font-size:14px;font-weight:750;box-shadow:0 6px 20px rgba(129,140,248,.18)}
+.compare-action:active{transform:scale(.99)}
+.compare-head{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+.back{width:38px;height:38px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font-size:19px}
+.compare-title{flex:1;min-width:0}
+.compare-title h1{font-size:17px;letter-spacing:-.3px}
+.compare-title p{font-size:11px;color:var(--muted);margin-top:2px}
+.text-btn{border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:8px 10px;border-radius:10px;font-size:11px}
+.selected-strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:1px 0 12px}
+.selected-strip::-webkit-scrollbar{display:none}
+.selected-chip{flex:0 0 auto;max-width:180px;display:flex;align-items:center;gap:6px;background:var(--accentbg);border:1px solid rgba(129,140,248,.24);color:var(--accent2);border-radius:9px;padding:6px 8px;font-size:10px}
+.selected-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.selected-chip button{border:0;background:transparent;color:var(--accent2);font-size:15px;padding:0 1px}
+.section-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:16px 0 8px;color:var(--muted)}
+.table-hint{font-size:10px;color:var(--muted2);margin:-3px 0 8px}
+.table-wrap{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--border);border-radius:13px;background:var(--surface);scrollbar-width:thin}
+.compare-table{border-collapse:separate;border-spacing:0;font-size:11px;min-width:100%;width:max-content}
+.compare-table th,.compare-table td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:center;min-width:92px;max-width:150px}
+.compare-table th:first-child,.compare-table td:first-child{position:sticky;left:0;z-index:3;text-align:left;min-width:105px;max-width:115px;background:#13131c;color:var(--muted);font-size:10px;font-weight:650}
+.compare-table thead th{position:sticky;top:0;z-index:4;background:#191925;color:var(--text);font-size:10px;font-weight:750;white-space:normal;overflow-wrap:anywhere}
+.compare-table thead th:first-child{z-index:5;background:#191925}
+.compare-table tr:last-child td{border-bottom:0}
+.compare-table td.best{color:var(--green);background:var(--greenbg);font-weight:800}
+.compare-table td.missing{color:var(--muted2)}
+.th-name{display:block;line-height:1.3}
+.remove-col{display:block;margin:6px auto 0;border:0;background:rgba(251,113,133,.1);color:var(--red);border-radius:6px;width:22px;height:22px;font-size:15px}
+.metrics-grid{display:grid;gap:10px;margin-top:9px}
+.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:12px}
+.metric-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:3px}
+.metric-name{font-size:12px;font-weight:750}
+.metric-note{font-size:10px;color:var(--muted);margin-bottom:12px}
+.bar-item{margin-top:10px}
+.bar-labels{display:flex;justify-content:space-between;gap:8px;font-size:10px;margin-bottom:5px}
+.bar-labels span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c7c7d4}
+.bar-labels strong{flex:0 0 auto;color:var(--muted);font-size:10px}
+.bar-labels strong.best{color:var(--green)}
+.bar-track{height:7px;background:var(--surface3);border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;min-width:2px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.bar-fill.best{background:linear-gradient(90deg,var(--green),#6ee7b7)}
+.notice{font-size:10px;line-height:1.55;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:10px;margin-top:14px}
+.file-label{display:inline-flex;margin-top:15px;padding:10px 15px;background:var(--accent);color:white;border-radius:10px;font-weight:650;font-size:12px}
+.toast{position:fixed;z-index:60;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#242436;color:var(--text);border:1px solid var(--border);padding:9px 13px;border-radius:10px;font-size:12px;transition:.2s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){
+ main{padding-top:22px}
+ .app-header{padding-left:max(20px,calc((100% - 960px)/2));padding-right:max(20px,calc((100% - 960px)/2))}
+ .cpu-card{padding:14px}
+ .cpu-card:hover{border-color:#484864}
+ .result-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .compare-table th,.compare-table td{padding:13px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="topline">
+    <div class="brand"><div class="brand-mark">⌁</div><div><div class="brand-name">CPU Compare</div><div class="brand-sub">Быстрое сравнение процессоров</div></div></div>
+    <div class="data-status" id="dataStatus">Загрузка базы…</div>
+  </div>
+  <div id="searchHeader">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="search" class="search" placeholder="Ryzen 7, Core i5, AM5…" autocomplete="off" inputmode="search">
+      <button class="clear-search" id="clearSearch" aria-label="Очистить поиск" hidden>×</button>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-type="">Все</button>
+      <button class="filter" data-type="Desktop">ПК</button>
+      <button class="filter" data-type="Laptop">Ноутбуки</button>
+      <button class="filter" data-type="Mobile/Embedded">Embedded</button>
+      <button class="filter" data-type="Server">Серверы</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="searchView">
+    <div class="toolbar"><div class="result-count" id="resultCount">Подготовка базы…</div>
+      <select class="sort-select" id="sort">
+        <option value="score">Сначала мощные</option>
+        <option value="name">По названию</option>
+        <option value="thread">По ThreadMark</option>
+        <option value="price">Сначала дешевле</option>
+      </select>
+    </div>
+    <div id="searchResults"></div>
+  </section>
+  <section id="compareView" hidden></section>
+</main>
+<div class="sticky-bar" id="stickyBar"><button class="compare-action" id="compareBtn">Сравнить</button></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const state = {data:[],byId:new Map(),selected:new Set(),query:'',filter:'',limit:150,mode:'search',sort:'score'};
+const MAX_SELECTED=12;
+const numericKeys=new Set(['cpumark','threadmark','cores','threads','cpucount','cpuid']);
+const metricDefs=[
+ {key:'cpumark',label:'CpuMark',unit:'',higher:true,chart:true},
+ {key:'threadmark',label:'ThreadMark',unit:'',higher:true,chart:true},
+ {key:'cores',label:'Ядра',unit:'',higher:true},
+ {key:'threads',label:'Потоки',unit:'',higher:true},
+ {key:'clock',label:'Базовая частота',unit:' ГГц',higher:true},
+ {key:'turbo',label:'Турбо-частота',unit:' ГГц',higher:true},
+ {key:'tdp',label:'TDP',unit:' Вт',higher:false},
+ {key:'price',label:'Цена',unit:'',higher:false},
+ {key:'value',label:'Цена за 1 000 CpuMark',unit:'',higher:false},
+ {key:'socket',label:'Сокет',text:true},
+ {key:'release',label:'Дата выхода',text:true},
+ {key:'category',label:'Категория',text:true},
+ {key:'cpucount',label:'Количество CPU',unit:'',higher:true}
+];
+function parseCSV(text){
+ const first=(text.split(/\r?\n/,1)[0]||'');
+ const delimiters=[',',';','\t'];
+ const delim=delimiters.sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}
+  else if(c==='"')quoted=true;
+  else if(c===delim){row.push(field);field='';}
+  else if(c==='\n'){row.push(field.replace(/\r$/,''));rows.push(row);row=[];field='';}
+  else field+=c;
+ }
+ if(field.length||row.length){row.push(field.replace(/\r$/,''));rows.push(row);}
+ return rows.filter(r=>r.some(x=>String(x).trim()!==''));
+}
+function numberValue(raw){
+ if(raw==null||String(raw).trim()==='')return null;
+ let s=String(raw).trim().replace(/[^\d,.\-]/g,'');
+ if(!s)return null;
+ // Prices in this data use comma as thousands separator and dot as decimal.
+ if(s.includes(',')&&s.includes('.'))s=s.replace(/,/g,'');
+ else if(s.includes(',')&&!s.includes('.'))s=s.replace(/,/g,'.');
+ const n=Number(s);return Number.isFinite(n)?n:null;
+}
+function cell(raw,key){
+ const v=String(raw??'').trim();if(!v)return null;
+ if(numericKeys.has(key))return numberValue(v);
+ if(key==='price'||key==='tdp'||key==='clockspeed'||key==='turbospeed')return numberValue(v);
+ return v;
+}
+function formatNum(n,digits=0){return n==null||!Number.isFinite(Number(n))?'—':Number(n).toLocaleString('ru-RU',{maximumFractionDigits:digits,minimumFractionDigits:digits});}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function cpuValue(c){return c.price>0&&c.cpumark>0?c.price/c.cpumark*1000:null;}
+function makeId(c,i){return [c.cpuid??'noid',c.cpuname??'',c.category??'',c.cpucount??'',i].join('¦');}
+function loadCSV(text){
+ const rows=parseCSV(text);if(rows.length<2)throw Error('В файле нет строк с процессорами');
+ const headers=rows[0].map(h=>h.trim().toLowerCase());
+ const parsed=[];
+ rows.slice(1).forEach((r,i)=>{
+  const o={};headers.forEach((h,j)=>o[h]=cell(r[j],h));
+  if(!o.cpuname)return;
+  o.clock=o.clockspeed;o.turbo=o.turbospeed;o.release=o.releasedate;
+  o._id=makeId(o,i);parsed.push(o);
+ });
+ state.data=parsed;state.byId=new Map(parsed.map(c=>[c._id,c]));
+ // Keep only IDs that still exist in this exact dataset.
+ state.selected=new Set([...state.selected].filter(id=>state.byId.has(id)));
+ persist();$('#dataStatus').textContent=`${parsed.length.toLocaleString('ru-RU')} CPU`;
+ $('#resultCount').textContent=`${parsed.length.toLocaleString('ru-RU')} процессоров в базе`;
+ render();
+}
+function persist(){try{localStorage.setItem('cpu-compare-selection-v2',JSON.stringify([...state.selected]));}catch(e){}}
+try{state.selected=new Set(JSON.parse(localStorage.getItem('cpu-compare-selection-v2')||'[]'));}catch(e){}
+function categoryMatches(c,type){
+ if(!type)return true;
+ const v=String(c.category||'').toLowerCase();
+ if(type==='Mobile/Embedded')return /mobile|embedded/.test(v);
+ return v.includes(type.toLowerCase());
+}
+function filtered(){
+ const q=state.query.toLowerCase().trim();
+ let list=state.data.filter(c=>{
+  if(!categoryMatches(c,state.filter))return false;
+  if(!q)return true;
+  const hay=[c.cpuname,c.socket,c.category,c.releasedate,c.cores,c.threads].join(' ').toLowerCase();
+  return hay.includes(q);
+ });
+ list.sort((a,b)=>{
+  if(state.sort==='name')return String(a.cpuname).localeCompare(String(b.cpuname),'ru');
+  if(state.sort==='thread')return (b.threadmark||-1)-(a.threadmark||-1);
+  if(state.sort==='price')return (a.price??Infinity)-(b.price??Infinity);
+  return (b.cpumark||-1)-(a.cpumark||-1);
+ });
+ return list;
+}
+function render(){
+ if(state.mode==='compare'&&state.selected.size>=2)showCompare();else{state.mode='search';showSearch();}
+ updateSticky();
+}
+function showSearch(){
+ $('#searchHeader').hidden=false;$('#searchView').hidden=false;$('#compareView').hidden=true;
+ const list=filtered(),shown=list.slice(0,state.limit);
+ $('#resultCount').textContent=`${list.length.toLocaleString('ru-RU')} найдено · выбрано ${state.selected.size}/${MAX_SELECTED}`;
+ if(!list.length){$('#searchResults').innerHTML='<div class="empty"><div class="empty-icon">⌕</div><h2>Ничего не найдено</h2><p>Попробуй изменить запрос или категорию.</p></div>';return;}
+ let html='<div class="result-list">';
+ for(const c of shown){
+  const chosen=state.selected.has(c._id),tags=[];
+  if(c.cpumark!=null)tags.push(`<span class="tag score">${formatNum(c.cpumark)} CpuMark</span>`);
+  if(c.cores!=null)tags.push(`<span class="tag">${formatNum(c.cores)} ядер</span>`);
+  if(c.threads!=null)tags.push(`<span class="tag">${formatNum(c.threads)} потоков</span>`);
+  if(c.socket&&c.socket!=='Unknown')tags.push(`<span class="tag">${escapeHTML(c.socket)}</span>`);
+  if(c.price!=null)tags.push(`<span class="tag">$${formatNum(c.price,2)}</span>`);
+  const cat=String(c.category||'').split(',')[0].trim();
+  if(cat&&cat!=='Unknown')tags.push(`<span class="tag category">${escapeHTML(cat)}</span>`);
+  html+=`<button class="cpu-card ${chosen?'selected':''}" data-id="${escapeHTML(c._id)}" aria-pressed="${chosen}">
+   <span class="check">✓</span><span class="cpu-info"><span class="cpu-name">${escapeHTML(c.cpuname)}</span><span class="cpu-tags">${tags.join('')}</span></span><span class="card-chevron">›</span>
+  </button>`;
+ }
+ html+='</div>';
+ if(list.length>state.limit)html+=`<button class="load-more" id="loadMore">Показать ещё ${Math.min(150,list.length-state.limit)} из ${list.length-state.limit}</button>`;
+ $('#searchResults').innerHTML=html;
+}
+function updateSticky(){
+ const show=state.mode==='search'&&state.selected.size>=2;
+ $('#stickyBar').classList.toggle('visible',show);
+ $('#compareBtn').textContent=`Сравнить ${state.selected.size} процессора${state.selected.size===2?'':'ов'} →`;
+}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),1900);}
+function toggle(id){
+ if(state.selected.has(id))state.selected.delete(id);
+ else{if(state.selected.size>=MAX_SELECTED){toast(`Можно выбрать максимум ${MAX_SELECTED} процессоров`);return;}state.selected.add(id);}
+ persist();render();
+}
+function showCompare(){
+ $('#searchHeader').hidden=true;$('#searchView').hidden=true;$('#compareView').hidden=false;
+ const cpus=[...state.selected].map(id=>state.byId.get(id)).filter(Boolean);
+ if(cpus.length<2){state.mode='search';render();return;}
+ let html=`<div class="compare-head"><button class="back" id="backBtn" aria-label="Назад">←</button><div class="compare-title"><h1>Сравнение</h1><p>${cpus.length} процессора · листай таблицу по горизонтали</p></div><button class="text-btn" id="clearBtn">Очистить</button></div>`;
+ html+='<div class="selected-strip">';
+ cpus.forEach(c=>html+=`<div class="selected-chip"><span>${escapeHTML(c.cpuname)}</span><button data-remove="${escapeHTML(c._id)}" aria-label="Убрать">×</button></div>`);
+ html+='</div><div class="section-title">Характеристики</div><div class="table-hint">Прокручивай таблицу вбок, чтобы увидеть все выбранные CPU</div>';
+ html+='<div class="table-wrap"><table class="compare-table"><thead><tr><th>Параметр</th>';
+ cpus.forEach(c=>html+=`<th><span class="th-name">${escapeHTML(shortName(c.cpuname))}</span><button class="remove-col" data-remove="${escapeHTML(c._id)}" aria-label="Убрать процессор">×</button></th>`);
+ html+='</tr></thead><tbody>';
+ metricDefs.forEach(m=>{
+  const vals=cpus.map(c=>m.key==='value'?cpuValue(c):c[m.key]);
+  const valid=vals.filter(v=>v!=null&&v!==''&&Number.isFinite(Number(v)));
+  const best=valid.length>1?(m.higher?Math.max(...valid.map(Number)):Math.min(...valid.map(Number))):null;
+  html+=`<tr><td>${m.label}</td>`;
+  vals.forEach(v=>{
+   if(v==null||v===''){html+='<td class="missing">—</td>';return;}
+   const isBest=best!==null&&!m.text&&Number(v)===best;
+   let display=m.key==='price'?(v==null?'—':'$'+formatNum(v,2)):
+     m.key==='value'?'$'+formatNum(v,2):
+     m.unit?formatNum(v,2)+m.unit:
+     (typeof v==='number'?formatNum(v):escapeHTML(v));
+   html+=`<td class="${isBest?'best':''}">${display}</td>`;
+  });
+  html+='</tr>';
+ });
+ html+='</tbody></table></div>';
+ html+='<div class="section-title">Визуальное сравнение</div><div class="metrics-grid">';
+ html+=makeBars('CpuMark','Общая производительность · больше — лучше',cpus,'cpumark',false);
+ html+=makeBars('ThreadMark','Многопоточная производительность · больше — лучше',cpus,'threadmark',false);
+ html+=makeBars('Цена за 1 000 CpuMark','Ориентировочная цена производительности · меньше — выгоднее',cpus,'value',true);
+ html+='</div><div class="notice">Цены и показатель «Цена за 1 000 CpuMark» ориентировочные. Они зависят от актуальности исходной базы и не учитывают состояние товара, регион и стоимость платформы. Пустые значения в базе показаны как «—».</div>';
+ $('#compareView').innerHTML=html;
+}
+function makeBars(title,note,cpus,key,lower){
+ const vals=cpus.map(c=>key==='value'?cpuValue(c):c[key]);
+ const valid=vals.filter(v=>v!=null&&Number.isFinite(Number(v))).map(Number);
+ if(!valid.length)return '';
+ const best=lower?Math.min(...valid):Math.max(...valid),worst=lower?Math.max(...valid):Math.min(...valid);
+ let html=`<div class="metric-card"><div class="metric-head"><div class="metric-name">${title}</div></div><div class="metric-note">${note}</div>`;
+ cpus.forEach((c,i)=>{
+  const v=vals[i];if(v==null||!Number.isFinite(Number(v)))return;
+  const n=Number(v),pct=best===worst?100:(lower?20+(worst-n)/(worst-best)*80:20+(n-worst)/(best-worst)*80);
+  const isBest=n===best&&valid.length>1;
+  const label=key==='value'?'$'+formatNum(n,2):formatNum(n);
+  html+=`<div class="bar-item"><div class="bar-labels"><span>${escapeHTML(shortName(c.cpuname))}</span><strong class="${isBest?'best':''}">${label}</strong></div><div class="bar-track"><div class="bar-fill ${isBest?'best':''}" style="width:${pct.toFixed(1)}%"></div></div></div>`;
+ });
+ return html+'</div>';
+}
+function shortName(n){let s=String(n||'');if(s.length>25)s=s.replace(/^(AMD|Intel)\s+/,'');return s;}
+function goSearch(){state.mode='search';render();window.scrollTo({top:0,behavior:'smooth'});}
+function goCompare(){if(state.selected.size<2)return;state.mode='compare';render();window.scrollTo({top:0,behavior:'smooth'});}
+function removeSelected(id){state.selected.delete(id);persist();if(state.selected.size<2)goSearch();else render();}
+function clearAll(){if(!confirm('Убрать все выбранные процессоры?'))return;state.selected.clear();persist();goSearch();}
+$('#search').addEventListener('input',e=>{state.query=e.target.value;state.limit=150;$('#clearSearch').hidden=!state.query;showSearch();});
+$('#clearSearch').addEventListener('click',()=>{$('#search').value='';state.query='';$('#clearSearch').hidden=true;state.limit=150;showSearch();$('#search').focus();});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));state.filter=b.dataset.type;state.limit=150;showSearch();});
+$('#sort').addEventListener('change',e=>{state.sort=e.target.value;showSearch();});
+$('#searchResults').addEventListener('click',e=>{const card=e.target.closest('[data-id]');if(card)toggle(card.dataset.id);if(e.target.id==='loadMore'){state.limit+=150;showSearch();}});
+$('#compareBtn').addEventListener('click',goCompare);
+$('#compareView').addEventListener('click',e=>{if(e.target.closest('#backBtn'))goSearch();else if(e.target.closest('#clearBtn'))clearAll();else{const b=e.target.closest('[data-remove]');if(b)removeSelected(b.dataset.remove);}});
+async function start(){
+ try{
+  const response=await fetch('data.csv',{cache:'no-store'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  loadCSV(await response.text());
+ }catch(err){
+  $('#dataStatus').textContent='База не загружена';$('#dataStatus').style.color='var(--red)';
+  $('#resultCount').textContent='Нужен файл data.csv';
+  $('#searchResults').innerHTML=`<div class="empty"><div class="empty-icon">▤</div><h2>Не удалось загрузить базу</h2><p>Положи <b>data.csv</b> рядом с index.html и открой сайт через локальный сервер. Либо выбери CSV вручную.</p><label class="file-label">Выбрать CSV<input id="fileInput" type="file" accept=".csv,text/csv" hidden></label></div>`;
+ }
+}
+document.addEventListener('change',e=>{if(e.target.id==='fileInput'&&e.target.files[0]){const reader=new FileReader();reader.onload=()=>{try{loadCSV(reader.result);toast('База успешно загружена');}catch(err){alert('Ошибка CSV: '+err.message);}};reader.readAsText(e.target.files[0]);}});
+start();
+</script>
+</body>
+</html>
