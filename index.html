@@ -5,8 +5,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b10">
-<meta name="description" content="Быстрое сравнение характеристик и производительности процессоров">
-<title>CPU Compare</title>
+<meta name="description" content="Сравнивайте процессоры AMD Ryzen и Intel Core по CpuMark, ThreadMark, числу ядер и потоков, частотам, TDP и цене. Быстрый бесплатный инструмент для выбора CPU.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://cpucompare.ru/">
+<link rel="alternate" hreflang="ru" href="https://cpucompare.ru/">
+<link rel="alternate" hreflang="x-default" href="https://cpucompare.ru/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="CPU Compare">
+<meta property="og:title" content="CPU Compare — сравнение процессоров AMD и Intel">
+<meta property="og:description" content="Сравнивайте производительность, характеристики и цену процессоров. Подберите CPU для игр, работы и сборки ПК.">
+<meta property="og:url" content="https://cpucompare.ru/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CPU Compare — сравнение процессоров">
+<meta name="twitter:description" content="Быстрое сравнение процессоров AMD Ryzen и Intel Core по производительности и характеристикам.">
+<title>CPU Compare — сравнение процессоров AMD и Intel</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://cpucompare.ru/#website",
+      "url": "https://cpucompare.ru/",
+      "name": "CPU Compare",
+      "description": "Инструмент для сравнения процессоров AMD и Intel по производительности, характеристикам и цене.",
+      "inLanguage": "ru-RU"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://cpucompare.ru/#app",
+      "name": "CPU Compare",
+      "url": "https://cpucompare.ru/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Любая ОС с современным браузером",
+      "browserRequirements": "JavaScript включён",
+      "description": "Бесплатный веб-инструмент для сравнения процессоров AMD Ryzen и Intel Core по CpuMark, ThreadMark, ядрам, потокам, частотам, TDP и цене.",
+      "inLanguage": "ru-RU",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
 <style>
 :root{
   color-scheme:dark;
@@ -536,6 +576,20 @@ button,select{font-family:inherit}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 
+
+/* SEO content: readable, unobtrusive and available in the initial HTML */
+.seo-intro{margin:34px 0 24px;padding:22px 20px;background:var(--surface);border:1px solid var(--border);border-radius:16px;color:var(--muted);font-size:13px;line-height:1.75}
+.seo-intro h1{color:var(--text);font-size:clamp(20px,3vw,26px);line-height:1.25;letter-spacing:-.4px;margin:0 0 12px}
+.seo-intro h2{color:var(--text);font-size:16px;line-height:1.35;margin:22px 0 7px}
+.seo-intro p{margin:0 0 10px}
+.seo-intro ul{padding-left:20px;margin:8px 0}
+.seo-intro li{padding:3px 0}
+.seo-intro strong{color:#dcdceb}
+.seo-intro details{border-top:1px solid var(--border);padding:11px 0}
+.seo-intro summary{color:var(--text);font-weight:650;cursor:pointer}
+.seo-intro details p{margin:8px 0 0}
+@media(max-width:620px){.seo-intro{margin-top:26px;padding:17px 15px;font-size:12px}.seo-intro h2{font-size:15px}}
+
 </style>
 </head>
 <body>
@@ -578,6 +632,26 @@ button,select{font-family:inherit}
       </select>
     </div>
     <div id="searchResults"></div>
+
+    <section class="seo-intro" aria-labelledby="seo-title">
+      <h1 id="seo-title">Сравнение процессоров AMD и Intel — CPU Compare</h1>
+      <p>CPU Compare — бесплатный онлайн-инструмент для быстрого сравнения процессоров. Найдите подходящие модели AMD Ryzen и Intel Core, добавьте их в сравнение и оцените различия в производительности и характеристиках.</p>
+      <h2>Что можно сравнить</h2>
+      <ul>
+        <li><strong>Производительность:</strong> показатели CpuMark для многопоточной нагрузки и ThreadMark для оценки однопоточной производительности.</li>
+        <li><strong>Характеристики:</strong> количество ядер и потоков, базовую и максимальную частоту, тепловой пакет TDP и сокет.</li>
+        <li><strong>Стоимость:</strong> цену процессора и ориентир стоимости за 1 000 баллов CpuMark, если цена указана в базе.</li>
+      </ul>
+      <h2>Как выбрать процессор</h2>
+      <p>Для игр важны не только результаты многопоточных тестов, но и производительность на одно ядро, а также конкретная игра и видеокарта. Для рендеринга, компиляции и других хорошо распараллеливаемых задач полезно сравнивать многопоточные результаты и количество ядер. Перед покупкой также проверьте совместимость сокета, материнской платы, BIOS и системы охлаждения.</p>
+      <h2>Как пользоваться сравнением</h2>
+      <p>Найдите процессоры по названию, выберите до 12 моделей и нажмите «Сравнить». Таблица характеристик и графики помогут увидеть сильные стороны каждой модели. Итоговые показатели зависят от тестовой системы, охлаждения, лимитов мощности и версии тестов, поэтому воспринимайте бенчмарки как ориентир, а не гарантию производительности в конкретной программе.</p>
+      <h2>Частые вопросы</h2>
+      <details><summary>Что такое CpuMark и ThreadMark?</summary><p>CpuMark — сводный показатель производительности процессора в многопоточных тестах, а ThreadMark отражает результат однопоточного тестирования. Сравнивайте значения внутри одной методики тестирования.</p></details>
+      <details><summary>Что важнее — количество ядер или частота?</summary><p>Это зависит от задач. Программы, умеющие эффективно использовать много потоков, выигрывают от большего количества ядер. Игры и приложения с ограниченным параллелизмом могут сильнее зависеть от производительности одного ядра и архитектуры процессора.</p></details>
+      <details><summary>Можно ли сравнивать процессоры разных поколений и производителей?</summary><p>Да. Выберите модели AMD и Intel в списке. Учитывайте, что итоговая производительность зависит от конкретной нагрузки, платформы, памяти и настроек питания.</p></details>
+      <details><summary>Почему у некоторых процессоров нет цены или отдельных характеристик?</summary><p>Неполные значения означают, что соответствующие данные отсутствуют в исходной базе. Неизвестные значения не следует трактовать как нулевые.</p></details>
+    </section>
   </section>
   <section id="compareView" hidden></section>
 </main>
