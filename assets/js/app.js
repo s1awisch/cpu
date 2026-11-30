@@ -3,8 +3,10 @@
 const $ = s => document.querySelector(s);
 const state = {
   data:[],byId:new Map(),selected:new Set(),
-  query:'',filter:'',limit:150,mode:'search',sort:'score'
+  query:'',filter:'',limit:25,mode:'search',sort:'popular'
 };
+
+const PAGE=25; // сколько процессоров показываем за раз
 
 const MAX_SELECTED=12;
 let searchTimer=null;
@@ -151,6 +153,7 @@ function loadCSV(text){
     if(!o.cpuname)return;
 
     o._hay=normSearch([o.cpuname,o.socket,o.category,o.releasedate,o.cpuid].join(' '));
+    o._tier=popularTier(o);
     o.clock=o.clockspeed;
     o.turbo=o.turbospeed;
     o.release=o.releasedate;
@@ -192,6 +195,27 @@ function categoryMatches(c,type){
   return v.includes(type.toLowerCase());
 }
 
+/* Популярность: сначала модели из ручного списка (assets/js/popular.js) в его порядке,
+   затем обычные ПК/ноутбуки, затем мобильные/встраиваемые, в конце серверные и многопроцессорные.
+   Внутри каждой группы — по CpuMark. */
+const popularRank=new Map((window.POPULAR_CPUS||[]).map((n,i)=>[n,i]));
+function popularTier(c){
+  if(popularRank.has(c.cpuname))return 0;
+  const cat=String(c.category||'').toLowerCase();
+  const multi=Number(c.cpucount)>1||/^\[/.test(c.cpuname);
+  if(multi||cat.includes('server')||!cat||cat==='unknown')return 3;
+  // рабочие станции/HEDT — не «массовые», уходят после обычных ПК и ноутбуков
+  if(/Threadripper|Xeon|EPYC|Opteron|\bPRO\b/i.test(c.cpuname))return 2;
+  if(cat.includes('desktop')||cat.includes('laptop'))return 1;
+  return 2;
+}
+function comparePopular(a,b){
+  const ta=a._tier,tb=b._tier;
+  if(ta!==tb)return ta-tb;
+  if(ta===0)return popularRank.get(a.cpuname)-popularRank.get(b.cpuname);
+  return compareNumeric(b.cpumark,a.cpumark);
+}
+
 function compareNumeric(a,b){
   const av=a==null||!Number.isFinite(Number(a))?null:Number(a);
   const bv=b==null||!Number.isFinite(Number(b))?null:Number(b);
@@ -212,6 +236,9 @@ function filtered(){
   });
 
   list.sort((a,b)=>{
+    if(state.sort==='popular')
+      return comparePopular(a,b);
+
     if(state.sort==='name')
       return String(a.cpuname).localeCompare(String(b.cpuname),'ru');
 
@@ -239,6 +266,7 @@ function render(){
 function showSearch(){
   $('#searchHeader').hidden=false;
   $('.catalog-top').hidden=false;
+  $('#catalogHeading').hidden=false;
   $('#searchView').hidden=false;
   $('#compareView').hidden=true;
 
@@ -263,11 +291,10 @@ function showSearch(){
     if(c.cpumark!=null)
       tags.push(`<span class="tag score">${formatNum(c.cpumark)} CpuMark</span>`);
 
-    if(c.cores!=null)
+    if(c.cores!=null&&c.threads!=null)
+      tags.push(`<span class="tag">${formatNum(c.cores)} ядер / ${formatNum(c.threads)} потоков</span>`);
+    else if(c.cores!=null)
       tags.push(`<span class="tag">${formatNum(c.cores)} ядер</span>`);
-
-    if(c.threads!=null)
-      tags.push(`<span class="tag">${formatNum(c.threads)} потоков</span>`);
 
     if(c.socket&&c.socket!=='Unknown')
       tags.push(`<span class="tag">${escapeHTML(c.socket)}</span>`);
@@ -276,7 +303,7 @@ function showSearch(){
       tags.push(`<span class="tag">$${formatNum(c.price,2)}</span>`);
 
     const cat=categoryLabel(c.category);
-    if(cat)
+    if(cat&&!state.filter)
       tags.push(`<span class="tag category">${escapeHTML(cat)}</span>`);
 
     html+=`
@@ -294,7 +321,7 @@ function showSearch(){
 
   if(list.length>state.limit){
     html+=`<button class="load-more" id="loadMore">
-      Показать ещё ${Math.min(150,list.length-state.limit)} из ${list.length-state.limit}
+      Показать ещё ${Math.min(PAGE,list.length-state.limit)} · осталось ${(list.length-state.limit).toLocaleString('ru-RU')}
     </button>`;
   }
 
@@ -357,6 +384,7 @@ function toggle(id){
 function showCompare(){
   $('#searchHeader').hidden=true;
   $('.catalog-top').hidden=true;
+  $('#catalogHeading').hidden=true;
   $('#searchView').hidden=true;
   $('#compareView').hidden=false;
 
@@ -673,7 +701,7 @@ function clearAll(){
    на каждый быстрый ввод символа. */
 $('#search').addEventListener('input',e=>{
   state.query=e.target.value;
-  state.limit=150;
+  state.limit=PAGE;
   $('#clearSearch').hidden=!state.query;
 
   clearTimeout(searchTimer);
@@ -688,7 +716,7 @@ $('#clearSearch').addEventListener('click',()=>{
   $('#search').value='';
   state.query='';
   $('#clearSearch').hidden=true;
-  state.limit=150;
+  state.limit=PAGE;
   showSearch();
   $('#search').focus();
 });
@@ -703,7 +731,7 @@ $('#filters').addEventListener('click',e=>{
   });
 
   state.filter=b.dataset.type;
-  state.limit=150;
+  state.limit=PAGE;
   showSearch();
 });
 
@@ -721,7 +749,7 @@ $('#searchResults').addEventListener('click',e=>{
   }
 
   if(e.target.id==='loadMore'){
-    state.limit+=150;
+    state.limit+=PAGE;
     showSearch();
   }
 });
