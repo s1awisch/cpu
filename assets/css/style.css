@@ -11,7 +11,7 @@
   --purple:#8b7cff;--purple-2:#b9b0ff;--purple-bg:rgba(139,124,255,.14);
   --green:#4adea6;--green-bg:rgba(74,222,166,.12);
   --red:#fb7185;
-  --radius:18px;--content:1160px;--gutter:28px;
+  --radius:18px;--content:1240px;--gutter:28px;
   --shadow:0 18px 55px rgba(0,0,0,.24);
   --font:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   --tap:48px; /* минимальная высота кнопок и полей */
@@ -96,7 +96,7 @@ h1,h2,h3,p{margin-top:0}
 .text-link{display:inline-flex;align-items:center;min-height:44px;color:var(--purple-2);font-size:14px;font-weight:800;white-space:nowrap}
 
 /* ───────── Каталог ───────── */
-.catalog-shell{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(20,26,42,.96),rgba(14,18,30,.98));padding:30px;box-shadow:var(--shadow)}
+.catalog-shell{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(20,26,42,.96),rgba(14,18,30,.98));padding:26px;box-shadow:var(--shadow)}
 .catalog-top[hidden]{display:none}
 .catalog-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
 .catalog-label{font-size:15px;font-weight:800}
@@ -278,7 +278,7 @@ h1,h2,h3,p{margin-top:0}
 
 /* ───────── Смартфоны ───────── */
 @media(max-width:700px){
-  :root{--gutter:18px}
+  :root{--gutter:10px}
   html{scroll-padding-top:76px}
   .header-inner{height:64px}
   .brand-mark{width:40px;height:40px}
@@ -341,7 +341,7 @@ h1,h2,h3,p{margin-top:0}
 }
 
 @media(max-width:390px){
-  :root{--gutter:16px}
+  :root{--gutter:8px}
   .brand-tagline{display:none}
   .stat-box strong{font-size:17px}
   .footer-inner{grid-template-columns:1fr}
@@ -357,4 +357,56 @@ h1,h2,h3,p{margin-top:0}
   .article-aside{display:flex;gap:8px;overflow-x:auto;padding:10px;-webkit-overflow-scrolling:touch}
   .article-aside h3{display:none}
   .article-aside a{flex:0 0 auto;border:1px solid var(--line);border-radius:10px;padding:0 14px;white-space:nowrap;background:var(--panel-2)}
+}
+
+/* ───────── Смартфоны: максимум ширины под контент ─────────
+   Вертикальные отступы остаются просторными, а боковые минимальны:
+   поля страницы → оболочка каталога → карточка не должны «съедать» экран. */
+@media(max-width:700px){
+  .header-inner{padding-inline:6px}
+  .main-nav{left:10px;right:10px}
+  .hero-actions .btn{padding:0 14px}
+
+  /* оболочка каталога — почти без боковых полей */
+  .catalog-shell{padding:14px 8px;border-radius:18px}
+  .catalog-top,.toolbar,.search-wrap,.empty,.load-more{margin-inline:4px}
+  .catalog-top{margin-bottom:14px}
+  .toolbar{margin-inline:4px}
+  .load-more{width:calc(100% - 8px)}
+  .filters{margin-inline:-8px;padding-inline:12px}
+
+  /* карточки процессоров: галочка меньше, текст шире */
+  .cpu-card{gap:12px;padding:16px 12px}
+  .check{flex:0 0 24px;width:24px;height:24px;border-radius:8px;font-size:13px}
+  .tag{padding:5px 9px}
+  .cpu-tags{gap:6px}
+
+  /* сравнение */
+  .compare-head{margin-inline:4px}
+  .selected-strip{padding-inline:4px}
+  .section-title,.table-hint{margin-inline:4px}
+  .table-wrap{border-radius:12px}
+  .compare-table th,.compare-table td{min-width:120px;padding:15px 10px}
+  .compare-table th:first-child,.compare-table td:first-child{min-width:92px;max-width:100px;padding-inline:8px;font-size:13px}
+  .metrics-grid{gap:12px}
+  .metric-card{padding:18px 14px}
+  .highlights{padding:16px 10px;margin-inline:0}
+  .highlights-heading{padding-inline:6px}
+  .highlight-card{padding:16px 14px;gap:12px}
+  .notice{padding:16px 14px;margin-inline:0}
+
+  /* контентные блоки */
+  .stat-box{padding:18px 14px}
+  .feature-card,.article-card{padding:22px 18px}
+  .article-cover{margin:-22px -18px 18px}
+  .seo-intro{padding:24px 16px}
+  .article-body{padding:24px 16px}
+  .article-aside{padding:8px}
+  .footer-inner{padding-inline:0}
+
+  /* панель «Сравнить» на всю ширину, текст в одну строку */
+  .sticky-bar{padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+  .sticky-inner{gap:8px}
+  .compare-action{font-size:16px;padding:0 10px;white-space:nowrap}
+  .sticky-clear{padding:0 16px}
 }

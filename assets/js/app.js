@@ -349,7 +349,7 @@ function updateSticky(){
   const ready=n>=2;
   btn.setAttribute('aria-disabled',String(!ready));
   btn.textContent=ready
-    ?`Сравнить ${n} ${pluralRu(n,'процессор','процессора','процессоров')} →`
+    ?`Сравнить ${n} ${pluralRu(n,'процессор','процессора','процессоров')}`
     :'Выбери ещё один процессор';
 }
 
