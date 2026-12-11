@@ -1,6 +1,6 @@
 /* CPU Compare — общие стили.
-   Шрифт Manrope подключается через <link> в <head> каждой страницы
-   (он поддерживает кириллицу; DM Sans её не поддерживает). */
+   Внешние шрифты не подключаются (законодательство о ПДн): используется системный стек.
+   Чтобы вернуть Manrope, положите woff2 в /assets/fonts/ и добавьте @font-face. */
 
 :root{
   color-scheme:dark;
@@ -410,3 +410,20 @@ h1,h2,h3,p{margin-top:0}
   .compare-action{font-size:16px;padding:0 10px;white-space:nowrap}
   .sticky-clear{padding:0 16px}
 }
+
+/* ───────── SEO-страницы ───────── */
+.spec-table,.vs-table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:18px}
+.spec-table th,.spec-table td,.vs-table th,.vs-table td{padding:11px 14px;border:1px solid var(--line);text-align:left}
+.spec-table th,.vs-table tbody th{width:42%;color:var(--muted);font-weight:600;background:var(--panel-2)}
+.vs-table thead th{background:#1a2031;color:var(--text);font-weight:800}
+.vs-table td.best{background:var(--green-bg);color:var(--green);font-weight:800}
+.table-note,.article-date{font-size:13px;color:var(--muted-2)}
+.link-list{list-style:none;margin:0 0 18px;padding:0}
+.link-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.link-list span{color:var(--muted-2);font-size:14px}
+.link-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.link-cols h3{margin-bottom:8px}
+.faq details{border-top:1px solid var(--line-soft);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:700;color:var(--text)}
+code{background:var(--panel-3);padding:2px 6px;border-radius:6px;font-size:.9em}
+@media(max-width:700px){.link-cols{grid-template-columns:1fr}}

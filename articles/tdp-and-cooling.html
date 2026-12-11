@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#090b12">
+<title>TDP процессора: что это и как подобрать кулер без ошибок</title>
+<meta name="description" content="Что на самом деле означает TDP, чем он отличается от энергопотребления (PL1/PL2, PPT) и как выбрать кулер, блок питания и корпус под процессор.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://cpucompare.ru/articles/tdp-and-cooling.html">
+<link rel="alternate" hreflang="ru" href="https://cpucompare.ru/articles/tdp-and-cooling.html">
+<link rel="alternate" hreflang="x-default" href="https://cpucompare.ru/articles/tdp-and-cooling.html">
+<meta property="og:type" content="article"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="CPU Compare">
+<meta property="og:title" content="TDP процессора: что это и как подобрать кулер без ошибок"><meta property="og:description" content="Что на самом деле означает TDP, чем он отличается от энергопотребления (PL1/PL2, PPT) и как выбрать кулер, блок питания и корпус под процессор."><meta property="og:url" content="https://cpucompare.ru/articles/tdp-and-cooling.html">
+<meta property="og:image" content="https://cpucompare.ru/assets/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="TDP процессора: что это и как подобрать кулер без ошибок"><meta name="twitter:description" content="Что на самом деле означает TDP, чем он отличается от энергопотребления (PL1/PL2, PPT) и как выбрать кулер, блок питания и корпус под процессор."><meta name="twitter:image" content="https://cpucompare.ru/assets/img/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any"><link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://cpucompare.ru/"},{"@type":"ListItem","position":2,"name":"Статьи","item":"https://cpucompare.ru/articles/"},{"@type":"ListItem","position":3,"name":"TDP и охлаждение","item":"https://cpucompare.ru/articles/tdp-and-cooling.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TDP процессора: что это и как подобрать охлаждение","description":"Что на самом деле означает TDP, чем он отличается от энергопотребления (PL1/PL2, PPT) и как выбрать кулер, блок питания и корпус под процессор.","image":"https://cpucompare.ru/assets/img/og-image.png","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Organization","name":"CPU Compare","url":"https://cpucompare.ru/"},"publisher":{"@type":"Organization","name":"CPU Compare","url":"https://cpucompare.ru/","logo":{"@type":"ImageObject","url":"https://cpucompare.ru/assets/img/favicon-192.png"}},"mainEntityOfPage":"https://cpucompare.ru/articles/tdp-and-cooling.html","inLanguage":"ru-RU"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"TDP — это потребление процессора в ваттах?","acceptedAnswer":{"@type":"Answer","text":"Нет. TDP — расчётная тепловая мощность для подбора охлаждения. Реальное потребление под нагрузкой может быть выше и зависит от лимитов мощности (PL1/PL2 у Intel, PPT у AMD) и настроек материнской платы."}},{"@type":"Question","name":"Какой кулер нужен для процессора с TDP 65 Вт?","acceptedAnswer":{"@type":"Answer","text":"Обычно хватает недорогого башенного кулера, но ориентироваться лучше на реальную максимальную мощность процессора и охлаждение корпуса, а не только на TDP."}},{"@type":"Question","name":"Что такое PL1 и PL2?","acceptedAnswer":{"@type":"Answer","text":"PL1 — длительный лимит мощности процессора Intel, PL2 — кратковременный турбо-лимит, который может быть заметно выше."}},{"@type":"Question","name":"Что такое PPT у AMD?","acceptedAnswer":{"@type":"Answer","text":"PPT — предельная мощность сокета. У настольных Ryzen на AM4 и AM5 она обычно около 1,35 от значения TDP."}}]}</script>
+<script defer src="/assets/js/site.js"></script>
+</head>
+<body><header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="CPU Compare — главная"><span class="brand-mark">⌁</span><span><span class="brand-name">CPU Compare</span><span class="brand-tagline">KNOW YOUR PROCESSOR</span></span></a><nav class="main-nav" id="mainNav" aria-label="Главная навигация"><a class="nav-link" href="/">Сравнение CPU</a><a class="nav-link" href="/compare/">Сравнения</a><a class="nav-link" href="/cpu/">Процессоры</a><a class="nav-link active" href="/articles/">Статьи</a><a class="nav-link" href="/guide.html">Как выбрать CPU</a><a class="nav-link" href="/about.html">О проекте</a></nav><button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">☰</button></div></header><main class="container"><section class="page-hero"><div class="breadcrumbs"><a href="/">Главная</a> / <a href="/articles/">Статьи</a> / TDP и охлаждение</div><span class="eyebrow">ОХЛАЖДЕНИЕ · 8 МИНУТ</span><h1>TDP процессора: что это и как подобрать охлаждение</h1><p>Что на самом деле означает TDP, чем он отличается от энергопотребления (PL1/PL2, PPT) и как выбрать кулер, блок питания и корпус под процессор.</p><p class="article-date">Опубликовано <time datetime="2026-12-11">11.12.2026</time> · Обновлено <time datetime="2026-12-11">11.12.2026</time></p></section><div class="article-layout"><article class="article-body">
+<h2>Что такое TDP</h2>
+<p><strong>TDP</strong> (Thermal Design Power) — расчётная тепловая мощность. Производитель использует эту цифру, чтобы подсказать производителям кулеров и систем охлаждения, какое количество тепла нужно отводить в типовой нагрузке при базовых частотах. Это <em>ориентир для охлаждения</em>, а не точное измерение потребляемой мощности. Поэтому процессор с TDP 65 Вт под нагрузкой может потреблять заметно больше 65 Вт.</p>
+
+<h2>PL1, PL2 и PPT: реальное потребление</h2>
+<p>Фактическое энергопотребление определяется лимитами мощности, которые задаёт производитель процессора и материнской платы:</p>
+<ul>
+<li><strong>Intel: PL1 и PL2.</strong> PL1 — длительный лимит мощности, PL2 — кратковременный «турбо»-лимит. У флагманских моделей PL2 может быть в два раза выше PL1 (например, 125 Вт и 253 Вт у Core i9-14900K), а платы часто снимают лимиты по умолчанию.</li>
+<li><strong>AMD: PPT.</strong> У настольных Ryzen на сокетах AM4 и AM5 предельная мощность PPT обычно примерно в 1,35 раза выше заявленного TDP: 65 Вт → около 88 Вт, 105 Вт → около 142 Вт, 170 Вт → около 230 Вт.</li>
+</ul>
+<div class="callout">Для подбора кулера ориентируйтесь на максимальную мощность (PL2 или PPT), а не только на цифру TDP из характеристик.</div>
+
+<h2>Как подобрать кулер</h2>
+<ol>
+<li>Найдите процессор в <a href="/">каталоге</a> и посмотрите TDP.</li>
+<li>Узнайте реальные лимиты мощности (PL1/PL2 или PPT) для вашей модели и платформы.</li>
+<li>Выберите кулер, у которого заявленная способность рассеивания (TDP кулера) выше максимальной мощности процессора с запасом.</li>
+<li>Проверьте совместимость креплений с <a href="/articles/cpu-socket-compatibility.html">сокетом</a> и высоту кулера в корпусе.</li>
+<li>Для мощных процессоров рассмотрите башенный кулер большого размера или жидкостное охлаждение.</li>
+</ol>
+
+<h2>Ориентиры по классам TDP</h2>
+<table><thead><tr><th>TDP процессора</th><th>Типичный класс</th><th>Охлаждение</th></tr></thead><tbody>
+<tr><td>до 35 Вт</td><td>Энергоэффективные и мини-ПК</td><td>Низкопрофильный кулер, пассивное охлаждение в некоторых случаях</td></tr>
+<tr><td>65 Вт</td><td>Массовые процессоры</td><td>Недорогой башенный кулер среднего размера</td></tr>
+<tr><td>95–125 Вт</td><td>Процессоры повышенной производительности</td><td>Хороший башенный кулер или 240-мм СЖО</td></tr>
+<tr><td>150 Вт и выше</td><td>Флагманы</td><td>Мощный башенный кулер или СЖО 280–360 мм</td></tr>
+</tbody></table>
+<p>Таблица носит ориентировочный характер: реальные температуры зависят от корпуса, вентиляции, настроек BIOS и самой модели кулера.</p>
+
+<h2>Блок питания и корпус</h2>
+<p>TDP процессора не равен мощности блока питания, который нужен всей системе. Основной вклад в энергопотребление ПК часто вносит видеокарта. При выборе блока питания складывайте пиковое потребление CPU и видеокарты и добавляйте запас. Не забудьте о вентиляции: даже хороший кулер не справится в корпусе без притока воздуха.</p>
+
+<h2>Можно ли уменьшить нагрев</h2>
+<ul>
+<li>Снизить лимиты мощности (PL1/PL2, PPT) в BIOS — потери скорости часто небольшие, а нагрев заметно меньше.</li>
+<li>Использовать режим Eco у процессоров, которые его поддерживают.</li>
+<li>Заменить термопасту и наладить вентиляцию корпуса.</li>
+<li>Выбрать модель с меньшим TDP, если максимальная производительность не критична.</li>
+</ul>
+
+<h2>Сравните TDP в каталоге</h2>
+<p>В <a href="/">сравнении процессоров</a> строка «TDP» помогает быстро увидеть разницу в тепловыделении между моделями. Для дополнительных ориентиров изучите <a href="/articles/how-to-choose-cpu.html">общее руководство по выбору процессора</a> и <a href="/articles/cores-and-threads.html">статью о ядрах и потоках</a>.</p>
+<h2>Частые вопросы</h2><div class="faq"><details><summary>TDP — это потребление процессора в ваттах?</summary><p>Нет. TDP — расчётная тепловая мощность для подбора охлаждения. Реальное потребление под нагрузкой может быть выше и зависит от лимитов мощности (PL1/PL2 у Intel, PPT у AMD) и настроек материнской платы.</p></details><details><summary>Какой кулер нужен для процессора с TDP 65 Вт?</summary><p>Обычно хватает недорогого башенного кулера, но ориентироваться лучше на реальную максимальную мощность процессора и охлаждение корпуса, а не только на TDP.</p></details><details><summary>Что такое PL1 и PL2?</summary><p>PL1 — длительный лимит мощности процессора Intel, PL2 — кратковременный турбо-лимит, который может быть заметно выше.</p></details><details><summary>Что такое PPT у AMD?</summary><p>PPT — предельная мощность сокета. У настольных Ryzen на AM4 и AM5 она обычно около 1,35 от значения TDP.</p></details></div></article><aside class="article-aside"><h3>Читайте также</h3><a href="/">Сравнение процессоров онлайн</a><a href="/articles/how-to-choose-cpu.html">Выбор CPU</a><a href="/articles/cpumark-vs-threadmark.html">Бенчмарки</a><a href="/articles/cpu-socket-compatibility.html">Совместимость</a><a href="/articles/cores-and-threads.html">Ядра и потоки</a><a href="/compare/">Готовые сравнения CPU</a></aside></div></main><footer class="footer"><div class="container footer-inner"><div><a class="brand" href="/"><span class="brand-mark">⌁</span><span><span class="brand-name">CPU Compare</span><span class="brand-tagline">KNOW YOUR PROCESSOR</span></span></a><p class="footer-copy">Независимый сервис для сравнения процессоров AMD и Intel. Данные и бенчмарки — ориентир, они не заменяют проверку совместимости и тесты в нужных приложениях. AMD, Ryzen, Intel, Core и другие названия — товарные знаки их владельцев; сайт не связан с этими компаниями.</p></div><div class="footer-col"><strong>Сервис</strong><a href="/">Сравнение процессоров</a><a href="/compare/">Готовые сравнения</a><a href="/cpu/">Каталог процессоров</a></div><div class="footer-col"><strong>Материалы</strong><a href="/articles/">Статьи</a><a href="/guide.html">Как выбрать процессор</a><a href="/about.html">О проекте</a><a href="/privacy.html">Конфиденциальность</a></div></div><div class="container footer-bottom"><span>© <span data-year></span> CPU Compare</span><span>Без регистрации, cookie и трекеров.</span></div></footer></body></html>

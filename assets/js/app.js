@@ -169,6 +169,14 @@ function loadCSV(text){
   state.data=parsed;
   state.byId=new Map(parsed.map(c=>[c._id,c]));
   state.selected=new Set([...state.selected].filter(id=>state.byId.has(id)));
+  try{
+    const qs=new URLSearchParams(location.search).get('compare');
+    if(qs){
+      const want=qs.split(',').map(x=>x.trim()).filter(Boolean);
+      const sel=want.map(w=>parsed.find(c=>String(c.cpuid)===w)).filter(Boolean).map(c=>c._id).slice(0,MAX_SELECTED);
+      if(sel.length>=2){state.selected=new Set(sel);history.replaceState(null,'',location.pathname+'#compare');}
+    }
+  }catch(e){}
   if(location.hash==='#compare'&&state.selected.size>=2)state.mode='compare';
 
   persist();
@@ -768,7 +776,7 @@ $('#compareView').addEventListener('click',e=>{
 
 async function start(){
   try{
-    const response=await fetch('data.csv',{cache:'no-store'});
+    const response=await fetch('/data.csv',{cache:'no-store'});
     if(!response.ok)throw Error('HTTP '+response.status);
     loadCSV(await response.text());
   }catch(err){
