@@ -1,6 +1,5 @@
-/* CPU Compare — общие стили.
-   Внешние шрифты не подключаются (законодательство о ПДн): используется системный стек.
-   Чтобы вернуть Manrope, положите woff2 в /assets/fonts/ и добавьте @font-face. */
+@font-face{font-family:'Guidy';src:url('/assets/fonts/Guidy.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+/* CPU Compare — общие стили. Шрифт Guidy (SIL OFL 1.1) лежит в /assets/fonts/, внешние шрифты не подключаются. */
 
 :root{
   color-scheme:dark;
@@ -13,7 +12,7 @@
   --red:#fb7185;
   --radius:18px;--content:1240px;--gutter:28px;
   --shadow:0 18px 55px rgba(0,0,0,.24);
-  --font:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --font:'Guidy',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   --tap:48px; /* минимальная высота кнопок и полей */
 }
 
@@ -411,19 +410,68 @@ h1,h2,h3,p{margin-top:0}
   .sticky-clear{padding:0 16px}
 }
 
-/* ───────── SEO-страницы ───────── */
-.spec-table,.vs-table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:18px}
-.spec-table th,.spec-table td,.vs-table th,.vs-table td{padding:11px 14px;border:1px solid var(--line);text-align:left}
-.spec-table th,.vs-table tbody th{width:42%;color:var(--muted);font-weight:600;background:var(--panel-2)}
-.vs-table thead th{background:#1a2031;color:var(--text);font-weight:800}
-.vs-table td.best{background:var(--green-bg);color:var(--green);font-weight:800}
-.table-note,.article-date{font-size:13px;color:var(--muted-2)}
-.link-list{list-style:none;margin:0 0 18px;padding:0}
-.link-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
-.link-list span{color:var(--muted-2);font-size:14px}
-.link-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.link-cols h3{margin-bottom:8px}
-.faq details{border-top:1px solid var(--line-soft);padding:12px 0}
-.faq summary{cursor:pointer;font-weight:700;color:var(--text)}
+/* ───────── SEO-страницы (каталог, сравнения, статьи) ───────── */
+.article-layout>*{min-width:0}
+@media(max-width:900px){.article-layout{grid-template-columns:minmax(0,1fr)}}
+.article-date{margin:-4px 0 0;font-size:13px;color:var(--muted-2)}
+.table-note{font-size:13px;color:var(--muted-2);margin:10px 2px 0}
+.article-body .table-wrap{margin:0 0 6px;border-radius:14px}
+/* таблицы характеристик */
+.spec-table,.vs-table{display:table;width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin:0 0 20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.article-body .spec-table th,.article-body .spec-table td,.article-body .vs-table th,.article-body .vs-table td{padding:13px 14px;border:0;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:middle}
+.spec-table tr:last-child>*,.vs-table tr:last-child>*{border-bottom:0!important}
+.spec-table th,.vs-table tbody th{width:44%;color:var(--muted);font-size:13px;font-weight:600;background:var(--panel-2)}
+.spec-table td{color:var(--text);font-weight:700}
+.article-body .vs-table{width:max-content;min-width:100%;margin:0;border:0;border-radius:0}
+.article-body .vs-table td,.article-body .vs-table thead th{text-align:center;min-width:132px;color:var(--text)}
+.article-body .vs-table thead th{background:#1a2031;font-size:14px;line-height:1.35;font-weight:800;vertical-align:top}
+.article-body .vs-table thead th:first-child,.article-body .vs-table tbody th{position:sticky;left:0;z-index:2;text-align:left;min-width:112px;max-width:132px;box-shadow:1px 0 0 var(--line)}
+.article-body .vs-table thead th:first-child{z-index:3;background:#1a2031}
+.article-body .vs-table thead a{text-decoration:none;color:var(--text)}
+.article-body .vs-table td.best{background:var(--green-bg);color:var(--green);font-weight:800}
+/* вывод */
+.article-body ul.verdict{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.article-body ul.verdict li{margin:0;padding:14px 16px;border:1px solid var(--line-soft);border-left:3px solid var(--purple);border-radius:0 12px 12px 0;background:var(--panel-2);font-size:16px;line-height:1.65}
+/* списки ссылок */
+.link-list{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.link-list li{margin:0;padding:0}
+.article-body .link-list a,.link-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 14px;border:1px solid var(--line-soft);border-radius:12px;background:var(--panel-2);color:var(--text);font-size:15px;font-weight:700;line-height:1.35;text-decoration:none;transition:.2s}
+.link-list a:after{content:'›';flex:0 0 auto;color:var(--purple-2);font-size:20px;line-height:1}
+.link-list a:hover{border-color:rgba(139,124,255,.42);color:var(--purple-2)}
+.link-list span{margin-left:auto;color:var(--muted-2);font-size:13px;font-weight:600;white-space:nowrap}
+.link-list li:has(span) a{flex-wrap:wrap}
+.link-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+.link-cols h3{font-size:18px;font-weight:800;margin-bottom:12px}
+.hub .link-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.article-body h2+.link-list{margin-top:14px}
+/* FAQ */
+.faq{margin-top:6px}
+.faq details{border-top:1px solid var(--line-soft)}
+.faq summary{display:flex;align-items:center;min-height:52px;padding:8px 0;color:var(--text);font-weight:700;line-height:1.4;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';margin-left:auto;padding-left:14px;color:var(--purple-2);font-size:22px;font-weight:600}
+.faq details[open] summary:after{content:'–'}
+.faq details p{margin:0 0 14px;color:var(--muted)}
 code{background:var(--panel-3);padding:2px 6px;border-radius:6px;font-size:.9em}
-@media(max-width:700px){.link-cols{grid-template-columns:1fr}}
+.article-body .btn-primary{color:#fff;text-decoration:none}
+@media(max-width:700px){
+  .link-cols,.hub .link-list{grid-template-columns:1fr}
+  .article-body .btn-primary{display:flex;width:100%;min-height:54px;font-size:16px;text-align:center}
+  .spec-table,.vs-table{font-size:14px}
+  .article-body .spec-table th,.article-body .spec-table td{padding:12px}
+  .article-body ul.verdict li{padding:12px 14px;font-size:16px}
+  .article-body table{font-size:14px}
+  .article-body th,.article-body td{padding:10px}
+  .article-body .link-list a{font-size:15px}
+}
+.article-body .vs-table tbody th,.article-body .vs-table thead th:first-child{width:auto}
+@media(max-width:700px){
+  .article-body .vs-table td,.article-body .vs-table thead th{min-width:112px;padding:11px 8px}
+  .article-body .vs-table thead th:first-child,.article-body .vs-table tbody th{min-width:88px;max-width:96px;padding:11px 8px;font-size:12px}
+  .article-body .vs-table td{font-size:14px}
+}
+@media(max-width:700px){
+  .article-body .vs-table{width:100%;min-width:0;table-layout:fixed}
+  .article-body .vs-table td,.article-body .vs-table thead th{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .article-body .vs-table thead th:first-child,.article-body .vs-table tbody th{width:78px;min-width:0;max-width:none;overflow-wrap:normal;hyphens:auto}
+}
